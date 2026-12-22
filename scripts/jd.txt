@@ -1,0 +1,65 @@
+Key Responsibilities:
+
+Develop, maintain, and enhance full-stack applications using TypeScript and JavaScript.
+
+Work with PostgreSQL databases, APIs, and application integrations.
+
+Maintain and improve existing application libraries and reusable code.
+
+Contribute to IoT and security-related applications involving connected devices, monitoring, and access control.
+
+Write clean, maintainable, secure, and strongly typed code.
+
+Implement and maintain application authentication, authorization, and route protection.
+
+Participate in code reviews, pull requests, and security reviews.
+
+Use AI-assisted development tools responsibly to improve development efficiency.
+
+Troubleshoot technical issues, research solutions, and communicate blockers effectively.
+
+Work within Agile development sprints and established CI/CD processes.
+
+Track tasks and progress through Jira and provide regular asynchronous updates.
+
+Required Skills and Experience:
+
+At least 3 years of Software Developer work experience.
+
+Must have strong foundational knowledge and hands-on experience in TypeScript and JavaScript.
+
+Experience or practical knowledge of full-stack web application development.
+
+Familiarity with PostgreSQL or other relational databases.
+
+Understanding of API development and integration.
+
+Knowledge of authentication, authorization, and application security fundamentals.
+
+Understanding of type safety, secure coding, and software development best practices.
+
+Familiarity with Git, version control, and pull request workflows.
+
+Basic knowledge of software testing, debugging, and code validation.
+
+Experience using AI-assisted development tools and effective prompting techniques.
+
+Familiarity with Agile methodologies and sprint-based development.
+
+Ability to independently review, test, and validate AI-generated code.
+
+Kotlin development experience is preferred.
+
+Experience in iOS application development.
+
+Exposure to Proxmox or virtualized infrastructure environments.
+
+Familiarity with Infrastructure as Code (IaC) and CI/CD pipelines.
+
+Basic understanding of networking, firewall rules, and infrastructure security.
+
+Exposure to IoT applications, connected devices, security cameras, or access control systems.
+
+Familiarity with application security testing and vulnerability detection.
+
+Experience with Jira and Microsoft Teams.
