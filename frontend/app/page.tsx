@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/projects";
-
+import { LogoMarquee } from "@/components/LogoMarquee"
 
 export default function Home() {
   return (
@@ -39,6 +39,9 @@ export default function Home() {
               <Link href="#work" className="inline-flex items-center gap-2 rounded-md border border-stone-300 px-5 py-3 text-sm font-medium transition-colors hover:border-stone-500">
                 View projects <ArrowRightIcon className="h-4 w-4" />
               </Link>
+              <Link href="/resume" target="_blank" className="inline-flex items-center gap-2 rounded-md border border-stone-300 px-5 py-3 text-sm font-medium transition-colors hover:border-stone-500">
+                Resume <FileTextIcon className="h-4 w-4" />
+              </Link>
               <Link href="#contact" className="rounded-md border border-stone-300 px-5 py-3 text-sm font-medium transition-colors hover:border-stone-500">
                 Get in touch
               </Link>
@@ -48,6 +51,10 @@ export default function Home() {
             <Image src="/me.png" alt="Profile" width={800} height={800} className="h-full w-full object-cover" />
           </div>
         </section>
+
+        <div className="relative left-1/2 right-1/2 w-screen -mx-[50vw] border-t border-stone-200 bg-stone-50">
+          <LogoMarquee />
+        </div>
 
         <section id="work" className="scroll-mt-24 border-t border-stone-200 py-20">
           <div className="mb-10 flex items-end justify-between">
@@ -177,6 +184,18 @@ function ArrowUpRightIcon({ className }: { className?: string }) {
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d="M7 17L17 7" />
       <path d="M7 7h10v10" />
+    </svg>
+  )
+}
+
+function FileTextIcon({ className }: { className?: string }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M10 9H8" />
+      <path d="M16 13H8" />
+      <path d="M16 17H8" />
     </svg>
   )
 }
