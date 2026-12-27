@@ -35,3 +35,9 @@ class PostgresConversationRepository(ConversationRepository):
             "UPDATE sessions SET company_name = $1 WHERE id = $2",
             company_name, session_id,
         )
+
+    async def count_messages_today(self) -> int:
+        result = await self._pool.fetchval(
+            "SELECT COUNT(*) FROM messages WHERE role = 'assistant' AND created_at > CURRENT_DATE"
+        )
+        return result

@@ -78,3 +78,6 @@ class ConversationRepository(ABC):
 
     @abstractmethod
     async def save_company_name(self, session_id: str, company_name: str) -> None: ...
+
+    @abstractmethod
+    async def count_messages_today(self) -> int: ...

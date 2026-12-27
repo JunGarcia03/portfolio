@@ -52,13 +52,13 @@ class RouteAndAnswerUseCase:
     async def execute(self, session_id: str, text: str) -> Answer:
         await self._conversation_repo.ensure_session(session_id)
 
-        if await self._conversation_repo.count_messages(session_id) >= settings.daily_message_limit:
+        if await self._conversation_repo.count_messages_today() >= settings.daily_message_limit:
             answer = Answer(text=LIMIT_REACHED_MESSAGE)
             await self._conversation_repo.save_message(session_id, "assistant", answer.text, "limit_reached")
             await self._conversation_repo.save_message(session_id, "user", text, "limit_reached")
             return answer
 
-        history = await self._conversation_repo.at_history(session_id)
+        history = await self._conversation_repo.get_history(session_id)
         user_message_count = sum(1 for m in history if m.role == "user")
         current_exchange_number = user_message_count + 1
 
