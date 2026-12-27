@@ -10,6 +10,6 @@ CREATE TABLE messages (
     session_id UUID NOT NULL REFERENCES sessions(id),
     role TEXT NOT NULL CHECK (role IN ('user', 'assistant')),
     content TEXT NOT NULL,
-    intent TEXT CHECK (intent IN ('question', 'job_description', 'off_topic', 'rate_limited')),
+    intent TEXT CHECK (intent IN ('question', 'job_description', 'off_topic', 'rate_limited', 'session_capped')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
