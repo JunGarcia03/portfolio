@@ -436,7 +436,7 @@ function ChatMessage({
         {/* Bubble — relative for hover toolbar positioning */}
         <div className="relative">
           {/* Hover actions toolbar */}
-          <ChatMessageActions message={message} isOutgoing={isOutgoing} />
+          {/* <ChatMessageActions message={message} isOutgoing={isOutgoing} /> */}
 
           <div
             className={cn(
