@@ -137,10 +137,8 @@
 
 /* ─── Shared font stacks (legally clean per themes doc §0) ─────────── */
 :root {
-  --chat-font-sans: system-ui, -apple-system, BlinkMacSystemFont,
-                    "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --chat-font-mono: "SF Mono", "JetBrains Mono", "Fira Code",
-                    ui-monospace, monospace;
+  --chat-font-sans: var(--font-sans);
+  --chat-font-mono: var(--font-geist-mono);
 }
 
 /* ═══ THEME 1: LUNAR (Default) ═══════════════════════════════════════ */
