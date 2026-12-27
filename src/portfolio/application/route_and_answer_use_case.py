@@ -7,6 +7,7 @@ directly callable via /ask and /evaluate_fit for anyone who wants to skip
 routing. This use case is just a third entry point that decides which of
 the other two (or neither) should handle a given input.
 """
+from dataclasses import replace
 
 from portfolio.application.answer_question import AnswerQuestionUseCase
 from portfolio.application.evaluate_fit import EvaluateFitUseCase
@@ -21,6 +22,15 @@ LIMIT_REACHED_MESSAGE = (
 OFF_TOPIC_MESSAGE = (
     "I can only answer questions about Juniel's background and experience, "
     "or evaluate a job description to see if he's a fit. Could you rephrase?"
+)
+
+SESSION_CAPPED_MESSAGE = (
+    "We've covered a lot of ground already, Would you like to continue this conversation with him directly? "
+    f"let's talk directly: {settings.jun_email} or {settings.jun_linkedin}."
+)
+JD_CAP_MESSAGE = (
+    "I've already run a couple of fit checks this session, for anything further, "
+    f"feel free to reach out: {settings.jun_email} or {settings.jun_linkedin}."
 )
 
 
@@ -48,16 +58,36 @@ class RouteAndAnswerUseCase:
             await self._conversation_repo.save_message(session_id, "user", text, "limit_reached")
             return answer
 
+        history = await self._conversation_repo.at_history(session_id)
+        user_message_count = sum(1 for m in history if m.role == "user")
+        current_exchange_number = user_message_count + 1
+
+        if current_exchange_number >= settings.session_hard_stop:
+            answer = Answer(text=SESSION_CAPPED_MESSAGE, show_contact=True)
+            await self._conversation_repo.save_message(session_id, "user", text, "session_capped")
+            await self._conversation_repo.save_message(session_id, "assistant", answer.text, "session_capped")
+            return answer
+
         intent = self._classifier.classify(text)
-        await self._conversation_repo.save_message(session_id, "user", text, intent)
+        show_contact = intent == "job_description" or current_exchange_number >= settings.nudge_threshold
+
+        
 
         if intent == "question":
             answer = self._answer_use_case.execute(text)
         elif intent == "job_description":
+            jd_count = sum(1 for m in history if m.role == "assistant" and m.intent == "job_description")
+            if jd_count >= settings.jd_eval_cap:
+                answer = Answer(text=JD_CAP_MESSAGE, show_contact=True)
+                await self._conversation_repo.save_message(session_id, "user", text, "job_description")
+                await self._conversation_repo.save_message(session_id, "assistant", answer.text, "job_description")
+                return answer
             evaluation = self._fit_use_case.execute(self._resume_text, text)
             answer = Answer(text=evaluation.text)
         else:
             answer = Answer(text=OFF_TOPIC_MESSAGE)
 
+        answer = replace(answer, show_contact=show_contact)
+        await self._conversation_repo.save_message(session_id, "user", text, intent)
         await self._conversation_repo.save_message(session_id, "assistant", answer.text, intent)
         return answer

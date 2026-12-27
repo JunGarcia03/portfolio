@@ -22,11 +22,11 @@ class PostgresConversationRepository(ConversationRepository):
 
     async def get_history(self, session_id: str) -> list[StoredMessage]:
         rows = await self._pool.fetch(
-            "SELECT role, content, created_at FROM messages WHERE session_id = $1 ORDER BY created_at ASC",
+            "SELECT role, content, intent, created_at FROM messages WHERE session_id = $1 ORDER BY created_at ASC",
             session_id,
         )
         return [
-            StoredMessage(role=row["role"], content=row["content"], created_at=row["created_at"])
+            StoredMessage(role=row["role"], content=row["content"], intent=row["intent"], created_at=row["created_at"])
             for row in rows
         ]
 

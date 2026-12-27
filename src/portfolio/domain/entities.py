@@ -32,6 +32,7 @@ class Answer:
 
     text: str
     source_chunks: list[Chunk] = field(default_factory=list)
+    show_contact: bool = False
 
 
 @dataclass(frozen=True)
@@ -47,3 +48,4 @@ class StoredMessage:
     role: str
     content: str
     created_at: datetime
+    intent: str | None = None
