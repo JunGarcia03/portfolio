@@ -2,6 +2,7 @@ import { projects } from "@/data/projects";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { AltScoringDemo } from "@/components/altScoringDemo";
+import { ArrowUpRightIcon } from "lucide-react";
 
 
 export async function generateStaticParams() {
@@ -60,6 +61,16 @@ export default async function ProjectPage({
               <AltScoringDemo />
           </div>
           </div>
+        )}
+        {project.slug === "wedding-website" && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4 hover:opacity-80"
+          >
+            Visit the live site <ArrowUpRightIcon className="h-4 w-4" />
+          </a>
         )}
         </section>
     </main>

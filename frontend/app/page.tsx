@@ -65,7 +65,7 @@ export default function Home() {
           </div>
 
           <div className="grid gap-px overflow-hidden rounded-lg border border-stone-200 bg-stone-200 md:grid-cols-2">
-            {projects.map((project) => (
+            {projects.map((project, index) => (
               <ProjectCard
                 key={project.slug}
                 title={project.title}
@@ -73,6 +73,7 @@ export default function Home() {
                 tags={project.stack}
                 href={`/projects/${project.slug}`}
                 hasDemo={project.slug === "aio-scoring-engine"}
+                className={projects.length % 2 !== 0 && index === projects.length - 1 ? "md:col-span-2" : undefined}
               />
             ))}
           </div>
@@ -128,9 +129,9 @@ export default function Home() {
   );
 }
 
-function ProjectCard({ title, description, tags, href, hasDemo }: { title: string, description: string, tags: string[], href: string, hasDemo?: boolean }) {
+function ProjectCard({ title, description, tags, href, hasDemo, className }: { title: string, description: string, tags: string[], href: string, hasDemo?: boolean, className?: string }) {
   return (
-    <Link href={href} className="group min-h-72 bg-stone-50 p-8 transition-colors hover:bg-white">
+      <Link href={href} className={`group min-h-72 bg-stone-50 p-8 transition-colors hover:bg-white ${className ?? ""}`}>
       <div className="flex justify-between items-start">
         <h3 className="text-xl font-semibold">{title}</h3>
         <ArrowUpRightIcon className="h-5 w-5 text-stone-400 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-stone-900" />
