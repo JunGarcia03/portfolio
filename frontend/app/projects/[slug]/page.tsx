@@ -1,6 +1,8 @@
 import { projects } from "@/data/projects";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { AltScoringDemo } from "@/components/altScoringDemo";
+
 
 export async function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -51,6 +53,14 @@ export default async function ProjectPage({
             <h2 className="text-lg font-medium">Outcome</h2>
             <p className="mt-2 text-stone-700">{project.outcome}</p>
         </div>
+        {project.slug === "aio-scoring-engine" && (
+          <div>
+          <h2 className="text-lg font-medium">Try it</h2>
+          <div className="mt-4">
+              <AltScoringDemo />
+          </div>
+          </div>
+        )}
         </section>
     </main>
     );

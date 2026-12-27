@@ -72,6 +72,7 @@ export default function Home() {
                 description={project.role}
                 tags={project.stack}
                 href={`/projects/${project.slug}`}
+                hasDemo={project.slug === "aio-scoring-engine"}
               />
             ))}
           </div>
@@ -127,13 +128,18 @@ export default function Home() {
   );
 }
 
-function ProjectCard({ title, description, tags, href }: { title: string, description: string, tags: string[], href: string }) {
+function ProjectCard({ title, description, tags, href, hasDemo }: { title: string, description: string, tags: string[], href: string, hasDemo?: boolean }) {
   return (
     <Link href={href} className="group min-h-72 bg-stone-50 p-8 transition-colors hover:bg-white">
       <div className="flex justify-between items-start">
         <h3 className="text-xl font-semibold">{title}</h3>
         <ArrowUpRightIcon className="h-5 w-5 text-stone-400 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-stone-900" />
       </div>
+      {hasDemo && (
+        <span className="mt-2 inline-block rounded-full bg-stone-900 px-3 py-1 text-xs font-medium text-white">
+          Interactive demo
+        </span>
+      )}
       <p className="mt-5 max-w-md leading-7 text-stone-600">{description}</p>
       <div className="mt-8 flex flex-wrap gap-2">
         {tags.map(tag => (
