@@ -43,6 +43,13 @@ class AskRequest(BaseModel):
     question: str
     session_id: str | None = None
 
+class HistoryMessage(BaseModel):
+    role: str
+    content: str
+
+class HistoryResponse(BaseModel):
+    messages: list[HistoryMessage]
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -116,4 +123,12 @@ async def chat(payload: AskRequest, request: Request) -> AskResponse:
         answer=answer.text,
         source_chunks=[ChunkOut(id=chunk.id, text=chunk.text) for chunk in answer.source_chunks],
         show_contact=answer.show_contact
+    )
+
+@app.get("/history", response_model=HistoryResponse)
+async def history(session_id: str, request: Request) -> HistoryResponse:
+    conversation_repo = request.app.state.conversation_repo
+    stored_messages = await conversation_repo.get_history(session_id)
+    return HistoryResponse(
+        messages=[HistoryMessage(role=m.role, content=m.content) for m in stored_messages]
     )
