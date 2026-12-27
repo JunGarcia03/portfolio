@@ -16,6 +16,20 @@ export default function ChatPage() {
     }
     setSessionId(id);
     }, []);
+
+    useEffect(() => {
+        if (!sessionId) return;
+        (async () => {
+            try {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/history?session_id=${sessionId}`);
+            if (!res.ok) return;
+            const data = await res.json() as { messages: { role: "user" | "assistant"; content: string }[] };
+            setMessages(data.messages);
+            } catch {
+            // silently ignore
+            }
+        })();
+    }, [sessionId]);
   
     async function handleSend() {
         if (!input.trim() || isLoading) return;
