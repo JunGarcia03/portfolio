@@ -41,12 +41,7 @@ class AskResponse(BaseModel):
 class AskRequest(BaseModel):
     question: str
     session_id: str | None = None
-    
-class EvaluateFitRequest(BaseModel):
-    job_description: str
 
-class FitResponse(BaseModel):
-    evaluation: str
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -77,9 +72,6 @@ async def lifespan(app: FastAPI):
         conversation_repo=app.state.conversation_repo
     )
     
-    app.state.answer_use_case = ask_use_case
-    app.state.evaluate_use_case = fit_evaluate_use_case
-    app.state.resume_text = raw_text
     app.state.route_and_answer_use_case = route_and_answer_use_case
     await app.state.db_pool.fetchval("SELECT 1")
 
@@ -91,7 +83,8 @@ async def lifespan(app: FastAPI):
     )
     yield
     await close_pool(app.state.db_pool)
-app = FastAPI(title="Portfolio RAG API", version="0.1.0", lifespan=lifespan)
+
+app = FastAPI(title="Portfolio CHAT API", version="0.1.0", lifespan=lifespan)
 limiter = Limiter(key_func=get_remote_address, strategy="moving-window", default_limits=["5/minute"])
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
@@ -111,25 +104,6 @@ app.add_middleware(
 async def health():
     return {"status": "ok"}
 
-@app.post("/ask", response_model=AskResponse)
-@limiter.limit("5/minute")  # Limit to 5 requests per minute per IP
-async def ask_question(payload: AskRequest, request: Request) -> AskResponse:
-    use_case = request.app.state.answer_use_case
-    answer = use_case.execute(payload.question)
-
-    return AskResponse(
-        answer=answer.text,
-        source_chunks=[ChunkOut(id=chunk.id, text=chunk.text) for chunk in answer.source_chunks],
-    )    
-
-
-@app.post("/evaluate_fit", response_model=FitResponse)
-@limiter.limit("5/minute")
-async def evaluate(payload: EvaluateFitRequest, request: Request) -> FitResponse:
-    use_case = request.app.state.evaluate_use_case
-    fit_evaluation = use_case.execute(request.app.state.resume_text, payload.job_description)
-
-    return FitResponse(evaluation=fit_evaluation.text)
 
 @app.post("/chat", response_model=AskResponse)
 @limiter.limit("5/minute")
