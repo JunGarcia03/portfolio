@@ -14,4 +14,4 @@ COPY README.md ./
 RUN uv sync --frozen
 
 EXPOSE 8000
-CMD ["uv", "run", "python", "main.py"]
+CMD ["sh", "-c", "uv run python -m portfolio.interfaces.cli ingest && uv run python main.py"]
