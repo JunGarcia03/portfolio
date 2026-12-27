@@ -3,8 +3,8 @@ Use case: evaluate whether a Job Description is a good fit for a Resume.
 User sends a resume and a job description, the system will evaluate whether the resume is a good fit for the job description.
 """
 
-from portfolio.rag.domain.entities import Evaluation
-from portfolio.rag.domain.ports import FitEvaluator
+from portfolio.domain.entities import Evaluation
+from portfolio.domain.ports import FitEvaluator
 
 class EvaluateFitUseCase:
     def __init__(

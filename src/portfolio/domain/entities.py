@@ -8,7 +8,7 @@ sense on their own.
 """
 
 from dataclasses import dataclass, field
-
+from datetime import datetime
 
 @dataclass(frozen=True)
 class Chunk:
@@ -39,3 +39,11 @@ class Evaluation:
     """The evaluation of whether a Job Description is a good fit for a Resume."""
 
     text: str
+
+@dataclass(frozen=True)
+class StoredMessage:
+    """A single message in a saved conversation."""
+
+    role: str
+    content: str
+    created_at: datetime

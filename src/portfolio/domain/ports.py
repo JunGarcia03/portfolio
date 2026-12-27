@@ -9,8 +9,15 @@ something else, without touching application or domain code.
 
 from abc import ABC, abstractmethod
 
-from portfolio.rag.domain.entities import Chunk, RetrievedChunk
+from portfolio.domain.entities import Chunk, RetrievedChunk, StoredMessage
+from typing import Literal
 
+class IntentClassifier(ABC):
+    """Classifies raw user input as a general question, a job description, or
+    off-topic/invalid input, so the application layer can route it correctly."""
+
+    @abstractmethod
+    def classify(self, text: str) -> Literal["question", "job_description", "off_topic"]: ...
 
 class TextSplitter(ABC):
     """Splits raw text into chunks suitable for embedding."""
@@ -56,3 +63,18 @@ class FitEvaluator(ABC):
 
     @abstractmethod
     def evaluate(self, resume: str, job_description: str) -> str: ...
+
+class ConversationRepository(ABC):
+    """Persists and retrieves messages for a conversation session."""
+
+    @abstractmethod
+    async def ensure_session(self, session_id: str) -> None: ...
+
+    @abstractmethod
+    async def save_message(self, session_id: str, role: str, content: str, intent: str | None) -> None: ...
+
+    @abstractmethod
+    async def get_history(self, session_id: str) -> list[StoredMessage]: ...
+
+    @abstractmethod
+    async def save_company_name(self, session_id: str, company_name: str) -> None: ...

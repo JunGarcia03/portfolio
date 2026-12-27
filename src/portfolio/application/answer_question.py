@@ -6,8 +6,8 @@ relevant chunks, hand them to the generator as context. Like ingest_resume,
 this depends only on ports, never on concrete FAISS/TF-IDF/Claude code.
 """
 
-from portfolio.rag.domain.entities import Answer
-from portfolio.rag.domain.ports import AnswerGenerator, Embedder, VectorStore
+from portfolio.domain.entities import Answer
+from portfolio.domain.ports import AnswerGenerator, Embedder, VectorStore
 
 
 class AnswerQuestionUseCase:

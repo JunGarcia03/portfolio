@@ -3,7 +3,7 @@ Sentence Transformer Embedder, implements the Embedder port using langchain_hugg
 """
 
 from langchain_huggingface import HuggingFaceEmbeddings
-from portfolio.rag.domain.ports import Embedder
+from portfolio.domain.ports import Embedder
 
 class SentenceTransformerEmbedder(Embedder):
     def __init__(self):

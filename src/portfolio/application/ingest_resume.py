@@ -8,8 +8,8 @@ FAISS or something else. That's the point: this logic doesn't change when
 those details change.
 """
 
-from portfolio.rag.domain.entities import Chunk
-from portfolio.rag.domain.ports import Embedder, TextSplitter, VectorStore
+from portfolio.domain.entities import Chunk
+from portfolio.domain.ports import Embedder, TextSplitter, VectorStore
 
 
 class IngestResumeUseCase:

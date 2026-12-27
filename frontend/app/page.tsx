@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { projects } from "@/data/projects";
 
-const basePath = process.env.NODE_ENV === "production" ? "/gfbs3-portfolio-demo" : "";
 
 export default function Home() {
   return (
@@ -9,7 +9,7 @@ export default function Home() {
       <nav className="border-b border-stone-200 bg-stone-50/95 sticky top-0 z-50 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link href="/" className="font-semibold tracking-tight">
-            GITFOLIO
+            JUNIEL GARCIA
           </Link>
           <div className="flex items-center gap-5 text-sm text-stone-600 sm:gap-8">
             <Link href="#work" className="transition-colors hover:text-stone-950">Work</Link>
@@ -20,20 +20,23 @@ export default function Home() {
       </nav>
 
       <main className="mx-auto max-w-6xl px-6">
-        <section className="grid min-h-[calc(100vh-4rem)] content-center gap-8 py-20 md:grid-cols-[1fr_240px]">
+        <section className="grid min-h-[calc(100vh-4rem)] content-center gap-25 py-20 md:grid-cols-[1fr_240px]">
           <div className="max-w-3xl">
             <p className="mb-6 text-sm font-medium uppercase tracking-[0.2em] text-stone-500">
-              Developer portfolio
+              Software Engineer &amp; Project Lead
             </p>
             <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
-              I build useful things for the web.
+              I build backend, cloud, and AI-integrated systems.
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-8 text-stone-600">
-              A simple portfolio for sharing my projects, skills, and experience.
-              Replace this text with a short introduction about yourself.
+              Software engineer with 8 years building backend, cloud, and document/AI
+              systems for Japanese B2B clients. Designed and built an AWS-based vehicle plate recognition platform, along with an AI scoring API powered by Google Gemini.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="#work" className="inline-flex items-center gap-2 rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-stone-700">
+              <Link href="/chat" className="inline-flex items-center gap-2 rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-stone-700">
+                Ask my AI <ChatBubbleIcon className="h-4 w-4" />
+                </Link>
+              <Link href="#work" className="inline-flex items-center gap-2 rounded-md border border-stone-300 px-5 py-3 text-sm font-medium transition-colors hover:border-stone-500">
                 View projects <ArrowRightIcon className="h-4 w-4" />
               </Link>
               <Link href="#contact" className="rounded-md border border-stone-300 px-5 py-3 text-sm font-medium transition-colors hover:border-stone-500">
@@ -41,8 +44,8 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="hidden aspect-[4/5] overflow-hidden rounded-lg bg-stone-200 md:block">
-            <Image src={`${basePath}/me.png`} alt="Profile" width={800} height={1000} className="h-full w-full object-cover" />
+          <div className="hidden aspect-[3/7] overflow-hidden rounded-lg md:block">
+            <Image src="/me.png" alt="Profile" width={800} height={800} className="h-full w-full object-cover" />
           </div>
         </section>
 
@@ -55,10 +58,15 @@ export default function Home() {
           </div>
 
           <div className="grid gap-px overflow-hidden rounded-lg border border-stone-200 bg-stone-200 md:grid-cols-2">
-            <ProjectCard title="Project One" description="Describe the problem this project solves, your role, and the outcome." tags={["React", "Next.js", "Tailwind"]} href="#" />
-            <ProjectCard title="Project Two" description="Share what makes this project useful and what you learned while building it." tags={["JavaScript", "API", "CSS"]} href="#" />
-            <ProjectCard title="Project Three" description="Highlight a project that demonstrates your engineering skills." tags={["TypeScript", "Node.js", "Express"]} href="#" />
-            <ProjectCard title="Project Four" description="Use this card for another project you are proud to share." tags={["Python", "Django", "PostgreSQL"]} href="#" />
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.slug}
+                title={project.title}
+                description={project.role}
+                tags={project.stack}
+                href={`/projects/${project.slug}`}
+              />
+            ))}
           </div>
         </section>
 
@@ -69,16 +77,18 @@ export default function Home() {
           </div>
           <div className="space-y-6 text-lg leading-8 text-stone-600">
             <p>
-              Every developer has a unique journey. Share yours here—whether you are
-              self-taught, a bootcamp graduate, or changing careers.
+              8 years building backend, cloud, and AI-integrated systems for Japanese
+              B2B clients, from legacy CMS migrations to document-processing and OCR
+              tools. Moved from individual contributor into project lead, coordinating
+              multiple projects and teams while staying hands-on with architecture and code.
             </p>
             <div>
               <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-stone-900">Skills</h3>
-              <p>JavaScript, TypeScript, React, Next.js, Node.js, Python, Git, and GitHub.</p>
+              <p>JavaScript, PHP, Python, Node.js, React, AWS (ECS Fargate, RDS, S3, Cognito), PostgreSQL, and Docker.</p>
             </div>
             <div>
               <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-stone-900">What I value</h3>
-              <p>Clear communication, thoughtful design, maintainable code, and continuous learning.</p>
+              <p>Clear documentation, systems that actually run in production, and understanding every part of what I ship, including the AI-assisted parts.</p>
             </div>
           </div>
         </section>
@@ -88,12 +98,13 @@ export default function Home() {
             <p className="mb-2 text-sm font-medium uppercase tracking-[0.2em] text-stone-500">Contact</p>
             <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Let&apos;s work together.</h2>
             <p className="mt-5 text-lg leading-8 text-stone-600">
-              Add your email or links to the best places for people to reach you.
+              Open to full-time backend, cloud, or AI-integration roles. Reach out
+              directly or find me on GitHub and LinkedIn.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-6 text-sm font-medium">
-              <SocialLink href="https://github.com" label="GitHub" />
-              <SocialLink href="https://linkedin.com" label="LinkedIn" />
-              <SocialLink href="mailto:hello@example.com" label="Email" />
+              <SocialLink href="https://github.com/JunGarcia03" label="GitHub" />
+              <SocialLink href="https://www.linkedin.com/in/juniel-garcia-2a12751b2" label="LinkedIn" />
+              <SocialLink href="mailto:junielgarcia.03@gmail.com" label="Email" />
             </div>
           </div>
         </section>
@@ -101,7 +112,7 @@ export default function Home() {
 
       <footer className="border-t border-stone-200">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-stone-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} GITFOLIO</p>
+          <p>© {new Date().getFullYear()} Juniel Garcia</p>
           <p>Built with Next.js</p>
         </div>
       </footer>
@@ -149,6 +160,14 @@ function ArrowRightIcon({ className }: { className?: string }) {
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d="M5 12h14" />
       <path d="m12 5 7 7-7 7" />
+    </svg>
+  )
+}
+
+function ChatBubbleIcon({ className }: { className?: string }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
     </svg>
   )
 }

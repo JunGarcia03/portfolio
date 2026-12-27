@@ -9,7 +9,7 @@ layer never sees directly.
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from portfolio.rag.domain.ports import TextSplitter
+from portfolio.domain.ports import TextSplitter
 
 
 class LangchainTextSplitter(TextSplitter):

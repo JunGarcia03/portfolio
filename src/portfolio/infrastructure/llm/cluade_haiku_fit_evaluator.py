@@ -12,7 +12,7 @@ from langchain_anthropic import ChatAnthropic
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 
-from portfolio.rag.domain.ports import FitEvaluator
+from portfolio.domain.ports import FitEvaluator
 
 PROMPT_TEMPLATE = """You are a helpful assistant evaluating whether Juniel Garcia's resume is a good fit for a job description, for recruiters and hiring managers visiting his portfolio site.
 
@@ -35,6 +35,8 @@ After listing matches and gaps, give an overall verdict using these tiers:
 
 
 Base the tier on whether the foundation (seniority, leadership, core engineering ability) is solid, not on how many individual named tools are missing. Do not let a long list of specific tooling gaps alone push a candidate with strong fundamentals into "weak match." The verdict explains how to weigh the gap list, it does not rewrite the gap list, every gap you listed above must stay exactly as stated.
+Write your answer as plain text for a chat message, not a formatted report. Do not use markdown: no headers, no asterisks for bold, no horizontal rules, no numbered or bulleted lists. Write the matches as short plain sentences, one after another, then the gaps the same way, then the verdict as a short paragraph. Do not use em dashes, use periods or commas instead. Keep it direct and conversational, like you're explaining your honest read to someone in a chat, not writing a consulting report.
+Keep your whole answer short, under about 120 words. A couple of sentences on the matches, a couple on the gaps, one sentence for the verdict. Don't restate the same point in different words, and don't repeat the verdict logic you already explained above — just give the short version a chat reader can scan in a few seconds.
 
 Resume:
 {resume}
@@ -45,7 +47,7 @@ Answer:"""
 
 
 class ClaudeHaikuFitEvaluator(FitEvaluator):
-    def __init__(self, model: str = "claude-haiku-4-5", max_tokens: int = 2000):
+    def __init__(self, model: str = "claude-haiku-4-5", max_tokens: int = 400):
         llm = ChatAnthropic(model=model, temperature=0, max_tokens=max_tokens)
         prompt = ChatPromptTemplate.from_template(PROMPT_TEMPLATE)
         self._chain = prompt | llm | StrOutputParser()

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Your Name | Developer Portfolio",
-  description: "Personal developer portfolio and project showcase.",
+  title: "Juniel Garcia | Software Engineer & Project Lead",
+  description: "Backend, cloud, and AI-integrated systems. 8 years building B2B software for Japanese clients.",
 };
 
 export default function RootLayout({

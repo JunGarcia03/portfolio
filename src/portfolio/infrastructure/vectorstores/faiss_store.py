@@ -14,8 +14,8 @@ import pickle
 import faiss
 import numpy as np
 
-from portfolio.rag.domain.entities import Chunk, RetrievedChunk
-from portfolio.rag.domain.ports import VectorStore
+from portfolio.domain.entities import Chunk, RetrievedChunk
+from portfolio.domain.ports import VectorStore
 
 
 class FaissVectorStore(VectorStore):

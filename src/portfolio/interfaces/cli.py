@@ -8,23 +8,23 @@ implementation (e.g. TfidfEmbedder -> a real sentence-transformers
 embedder), change the import and the constructor call here, nothing else.
 
 Usage:
-    uv run python -m portfolio.rag.interfaces.cli ingest
-    uv run python -m portfolio.rag.interfaces.cli ask "How many years of AWS experience does Juniel have?"
-    uv run python -m portfolio.rag.interfaces.cli ask   # interactive loop
+    uv run python -m portfolio.interfaces.cli ingest
+    uv run python -m portfolio.interfaces.cli ask "How many years of AWS experience does Juniel have?"
+    uv run python -m portfolio.interfaces.cli ask   # interactive loop
 """
 
 import os
 import sys
 from dotenv import load_dotenv
 
-from portfolio.rag.application.answer_question import AnswerQuestionUseCase
-from portfolio.rag.application.evaluate_fit import EvaluateFitUseCase
-from portfolio.rag.application.ingest_resume import IngestResumeUseCase
-from portfolio.rag.infrastructure.embedders.sentence_transformer_embedder import SentenceTransformerEmbedder
-from portfolio.rag.infrastructure.langchain_text_splitter import LangchainTextSplitter
-from portfolio.rag.infrastructure.llm.claude_haiku import ClaudeHaikuAnswerGenerator
-from portfolio.rag.infrastructure.llm.cluade_haiku_fit_evaluator import ClaudeHaikuFitEvaluator
-from portfolio.rag.infrastructure.vectorstores.faiss_store import FaissVectorStore
+from portfolio.application.answer_question import AnswerQuestionUseCase
+from portfolio.application.evaluate_fit import EvaluateFitUseCase
+from portfolio.application.ingest_resume import IngestResumeUseCase
+from portfolio.infrastructure.embedders.sentence_transformer_embedder import SentenceTransformerEmbedder
+from portfolio.infrastructure.langchain_text_splitter import LangchainTextSplitter
+from portfolio.infrastructure.llm.claude_haiku import ClaudeHaikuAnswerGenerator
+from portfolio.infrastructure.llm.cluade_haiku_fit_evaluator import ClaudeHaikuFitEvaluator
+from portfolio.infrastructure.vectorstores.faiss_store import FaissVectorStore
 
 load_dotenv()
 
