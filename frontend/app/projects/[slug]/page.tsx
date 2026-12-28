@@ -23,7 +23,7 @@ export default async function ProjectPage({
 
     return (
     <main className="mx-auto max-w-3xl px-6 py-16">
-        <Link href="/" className="text-sm text-stone-500 hover:text-stone-800">
+        <Link href="/#work" className="text-sm text-stone-500 hover:text-stone-800">
         ← Back to projects
         </Link>
 
