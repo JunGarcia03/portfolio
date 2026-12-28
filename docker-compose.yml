@@ -11,7 +11,8 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
     volumes:
-      - ./data:/app/data
+      - ./data/resume.txt:/app/data/resume.txt:ro
+      - faiss_data:/app/data/faiss_index
     depends_on:
       postgres:
         condition: service_healthy
@@ -54,3 +55,4 @@ services:
 
 volumes:
   postgres_data:
+  faiss_data:
