@@ -1,71 +1,96 @@
 Juniel Garcia
-Senior Software Engineer | Cloud Architecture, AI-Enabled Platforms, Team Leadership
+Software Engineer and Project Lead | Backend, Cloud, Mobile, AI Integration
 San Fernando, Pampanga, Philippines · 09985329019 · junielgarcia.03@gmail.com
 
 PROFESSIONAL SUMMARY
-Software engineer with 8 years of experience architecting and delivering production systems for Japanese and international B2B clients, with current ownership of a multi-tenant AWS cloud platform and an AI-enabled scoring service. 5 years of team lead experience overseeing 2-4 person engineering teams across multiple concurrent projects: assigning and coordinating work, reviewing output, delivering performance feedback, and designing cloud infrastructure, access control and audit logging for compliance under externally defined technical direction and delivery standards. Comfortable reviewing code and architecture decisions, mentoring engineers, and reporting progress, risks and blockers to stakeholders on a recurring basis. Background spans backend API design, relational data modeling, containerized cloud deployment, and integrating large language models (Google Gemini) into production scoring workflows.
+Software engineer with 8 years of experience delivering B2B systems for Japanese clients across web, Android, backend and cloud. Currently architecting an AWS-based multi-site platform for a vehicle plate recognition system and building an AI-powered scoring API with Google Gemini. Delivered government, retail and enterprise systems, from legacy migrations and CMS platforms to document-processing and OCR tools, in structured offshore teams with strict documentation and QA standards.
 
 TECHNICAL SKILLS
-Languages: Python, JavaScript, Java, Kotlin, PHP
-Backend & API: Node.js, PHP, CodeIgniter 4, RESTful API design, Python (FastAPI, used on VLP backend)
-Frontend: React (VLP), Vue 3 (AIO Scoring Engine), Vite, Tailwind CSS
-Cloud & Infrastructure: AWS (ECS Fargate, RDS, S3, Cognito, ALB, VPC, security groups, NAT gateway), Docker, containerized multi-tenant platform architecture
-Databases: PostgreSQL, MySQL, Firebase. Schema design, query development, access-pattern design
-Source Control & Delivery: Git (GitHub): branching, pull requests, code review workflows; CI/CD pipelines (GitHub Actions: automated testing gate, conditional deployment, health checks)
-AI & LLM Integration: Google Gemini API, Google Cloud Vision, cosine similarity scoring, Puppeteer (automated page fetching/evaluation), kuromoji (Japanese tokenization), fasttext.js (language detection), ABBYY OCR
-Security & Access Control: Role-based access control, JWT-based authentication (Cognito), audit logging with before/after diffs
+Languages: Java, Kotlin, PHP, JavaScript, Python
+Frontend: React, Vue
+Backend: Node.js, PHP, CodeIgniter 4, REST API design
+Databases: PostgreSQL, MySQL, Firebase
+Cloud & DevOps: AWS (ECS Fargate, RDS, S3, Cognito, ALB, VPC), Docker, Git
+AI & Documents: Google Gemini API, cosine similarity (NLP), Google Cloud Vision, ABBYY OCR, PDF and image processing, LangChain, FAISS (vector search), RAG architecture
 Mobile & Other: Android, AR (Immersal SDK, MRTK), Xibo digital signage CMS
-Certifications: AWS Certified Solutions Architect - Associate (in progress)
 
 WORK EXPERIENCE
 
-Software Developer / Team Lead
-Blue Solution Networks Phils. Corp. · Clark, Pampanga · June 2018 - Present
-B2B software development and R&D for Japanese and international clients, operating under externally defined technical direction and structured delivery, documentation and QA standards. Team Lead for the past 5 years, overseeing 2-4 person teams across multiple concurrent projects: assigning and coordinating tasks, reviewing work, providing performance feedback, and supporting team members as needed. Client names withheld under NDA; details available on request.
+Software Developer / Project Lead
+Blue Solution Networks Phils. Corp. · Clark, Pampanga · June 2018 – Present
+B2B software development and R&D for Japanese clients. Client names withheld under NDA; details available on request.
 
-Engineering Leadership & Delivery Governance
-- Made architecture and technical design decisions across projects, including schema design, API structure, and third-party service selection, evaluating tradeoffs between maintainability, security and delivery timelines.
-- Conducted code reviews and mentored junior developers on technical quality and implementation standards.
-- Handled server setup and deployment for production projects.
-- Led weekly coordination meetings with Japanese stakeholders: reporting project status across the team's work, surfacing risks and blockers, and contributing to future project planning and scoping, recurring practice in taking externally defined direction and reporting delivery progress back to a remote, non-technical-facing stakeholder group.
+Current Projects
 
-VLP Cloud Platform (Vehicle License Plate Recognition System)
-Stack: AWS, React, Python (FastAPI), PostgreSQL
-- Architecting a multi-tenant cloud platform on AWS to replace per-site legacy software and devices across multiple road and parking sites with a single centralized system, as technical lead for a small engineering team.
-- Designed the cloud infrastructure: ECS Fargate, RDS PostgreSQL (private subnet), S3, Cognito (JWT-based authentication), Application Load Balancer with TLS, and a VPC with security groups and NAT gateway, applying least-privilege access and network isolation between public and private tiers.
-- Implemented the FastAPI backend with async request handling (Uvicorn, asyncpg for async PostgreSQL access), Cognito JWT validation (python-jose), AWS integration via boto3, and rate limiting on public endpoints (slowapi). Wrote automated tests with pytest and pytest-asyncio.
-- Built the ingestion pipeline for plate recognition events (plate number, direction, images) from on-site engines, including cloud-to-edge sync for plate list and mask changes.
-- Designed role-based access control across separate Installer and Admin portals, with audit logging that records before/after diffs on every change, supporting traceability and compliance review.
-- Built system health monitoring for operational visibility across sites.
-- Built a CI/CD pipeline with GitHub Actions: automated test gate (pytest) blocks deployment on failure, conditional deploy copies config to an EC2 host via SCP/SSH, rebuilds containers with Docker Compose, and verifies success with a post-deploy health check.
+VLP Cloud Platform: Vehicle License Plate Recognition System
+Stack: AWS, React, Python, PostgreSQL
+- Architecting a multi-tenant cloud platform on AWS to replace per-site legacy software and devices across multiple road and parking sites with a single centralized system.
+- Designed the infrastructure on ECS Fargate, RDS PostgreSQL (private subnet), S3, Cognito (JWT auth), ALB with TLS, and VPC with security groups and NAT gateway.
+- Built the ingestion pipeline for plate recognition events (plate number, IN/OUT direction, images) from on-site engines, plus cloud-to-edge sync so plate list and mask changes are pushed back to the sites.
+- Designed separate Installer and Admin portals with role-based access, audit logging with before/after diffs, and system health monitoring.
 
-AIO Scoring Engine (AI Visibility Scoring for WordPress)
+AIO Scoring Engine: AI Visibility Scoring for WordPress
 Stack: Google Gemini, Node.js
-- Built a Node.js/Express backend with a Vue 3 frontend that scores WordPress pages across multiple criteria for their likelihood of appearing in AI-generated answers.
-- Owned the image alt-text evaluation module: integrated the Google Gemini API to generate an ideal alt tag per image, then scored existing alt text against it using cosine similarity, giving each image a repeatable, numeric score.
-- Integrated Google Cloud Vision for image analysis and Puppeteer for headless browser automation to fetch and evaluate live page content as part of the scoring pipeline.
-- Built language-processing components using kuromoji (Japanese text tokenization) and fasttext.js (language detection) to support multilingual page scoring.
-
-Internal Tools, Document Processing & OCR
-
-Kaihai PDF (Sale Item List Generator)
-Built an in-house tool that ingests vendor CSV files and generates PDF lists of items going on sale, per store or per item.
-
-Kaihai Checker (Modernized Proofing Tool, formerly Digital Kenpan)
-Built a Node.js/Express + Vue 3 rewrite of the original PHP pixel-matching proofing tool, out of necessity: the original couldn't process large vendor PDFs (up to ~1,200 pages each). Redesigned it around an async background job queue (bull/bullmq, Redis) to handle large-file processing without timing out, using Google Cloud Vision, sharp, and jimp for image/PDF analysis. Continues to audit Kaihai PDF's output.
-
-Receipt OCR & Contest System
-Built an automated receipt point-collection system using ABBYY OCR, removing manual data entry for a loyalty use case. Delivered an in-house contest system backend with scheduled jobs syncing data from external servers, plus a client-facing sales promotion website.
+- Built a backend API that scores WordPress pages across multiple criteria for their likelihood of appearing in AI-generated answers (AIO), with a companion web UI.
+- Owned the image alt-text scoring module: Google Gemini generates an ideal alt tag per image, and cosine similarity against the existing alt text produces a quantified score.
 
 Japanese Client Delivery
-Stack: PHP, Node.js, CodeIgniter 4
-Delivered and maintained CMS platforms for Japanese government and business clients: A-Net (municipal announcement portal migration, under government compliance requirements), Otokumieru (retail deals/flyer CMS for store staff), and EC Sasage (e-commerce CMS, ongoing).
 
-Earlier Mobile, Signage & R&D Work
-Android food-ordering app (LetsBee), multilingual taxi chat app, advertisement tablet app, and a hospital patient tablet app.
-AR/R&D prototypes using Immersal SDK and MRTK, plus prototypes built at leadership's request to explore new product ideas.
+Otokumieru: Retail Deals and Flyer Platform
+Stack: PHP, Node.js, CodeIgniter 4
+- Built a deals website with a CMS that lets store staff publish and manage promotions and flyers without developer involvement.
+
+EC Sasage: E-commerce CMS
+Stack: PHP, Node.js, CodeIgniter 4
+- Developing a CMS for the e-commerce site of a Japanese trading company.
+
+A-Net: Municipal Government Announcement Portal
+Stack: PowerCMS (Perl), support role
+- Supported migration of legacy settings and posts to the redesigned portal for a Japanese local government.
+
+Kaihai PDF: Sale Item List Generator
+Stack: In-house tool, PDF generation
+- Built an in-house tool that ingests vendor CSV files and generates PDF lists of items going on sale, per store number or per item.
+
+Digital Kenpan: Pixel-Matching Proofing Tool
+Stack: In-house tool, QA
+- Built an in-house pixel-matching tool that instantly highlights differences between two PDFs or images, speeding up visual QA, used it to audit the output of Kaihai PDF, and exposed it through a backend service that lightweight PDF-compare apps call.
+
+Kaihai Checker: Modernized PDF/Image Proofing Tool
+Stack: Node.js/Express, Vue 3
+- Rebuilt the original PHP-based Digital Kenpan proofing tool in Node.js/Express with a Vue 3 frontend. The original couldn't handle large vendor PDFs, about 1,200 pages each. The move to Express fixed the scale problem on its own.
+- Uses Google Cloud Vision, Sharp, and Jimp for image and PDF analysis.
+
+Document and OCR Tooling
+- Built an MVP receipt point-collection system using ABBYY OCR for a loyalty program, removing manual data entry. Later contributed to a rebuild of the system using Google Cloud Vision API.
+- Delivered an in-house contest system backend with scheduled jobs syncing data from external servers, and a client-facing sales promotion website.
+
+Earlier Mobile, Signage and R&D Work
+- Built the food ordering function and the delivery-rider side of LetsBee, a food delivery Android app published on Google Play.
+- Built a real-time multilingual driver-passenger chat for a taxi tablet app using speech recognition, text-to-speech and Google Translate API.
+- Developed an advertisement tablet app, including a workaround for a hardware sensor that the Android SDK could not access.
+- Contributed to an all-in-one patient tablet application for a hospital.
+- R&D: built AR spatial-mapping prototypes with Immersal SDK and MRTK; a Google My Business portal for business owners; prototypes built at the company president's request for new product ideas.
+
+ENGINEERING CONTRIBUTIONS
+- Made architecture and technical decisions on projects, including schema design, API structure and third-party service selection.
+- Conducted code reviews and mentored junior developers.
+- Handled server setup and deployment for production projects.
+- Lead weekly coordination meetings with Japanese stakeholders, reporting status across the team's projects and contributing to future project planning and scoping.
+
+PERSONAL PROJECTS
+
+Resume RAG Chatbot
+Stack: Python, FastAPI, LangChain, FAISS, Claude (Anthropic), PostgreSQL
+- Designed and built a production RAG (retrieval-augmented generation) chatbot for junielgarcia.dev that answers questions about my resume and evaluates fit against a pasted job description, using LangChain, FAISS vector search, and Claude.
+- Built with a hexagonal (ports-and-adapters) architecture; added Postgres-backed conversation history and per-session rate limiting.
+- Self-designed and self-built: made every architecture, embedding and prompt-design decision myself and understand the full pipeline end to end, not just AI-assisted output.
+
+Wedding Website
+Stack: React, TypeScript, FastAPI, PostgreSQL
+- Built and shipped a full-stack wedding website (RSVP, guest list, photo upload) solo, using Claude Code for AI-assisted development while directing and reviewing all generated code.
+- Stack details: React 19, TypeScript, Vite, Tailwind CSS, Framer Motion on the frontend. FastAPI, PostgreSQL (asyncpg), JWT auth, AWS S3 on the backend.
+- Caught and fixed a real bug in AI-generated code: photo upload had no file-type validation or error handling.
 
 EDUCATION
-Bachelor of Science in Information Technology
-City College of San Fernando, 2014 - 2018
-AWS Certified Solutions Architect - Associate (in progress)
+Bachelor of Science in Information Technology · City College of San Fernando · 2014 – 2018
